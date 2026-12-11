@@ -9,8 +9,7 @@ identifies a failed channel — buran.ru (`su4bcvk.htm`), the source for the
 comparison scheme, says only "blocks"; see `reports/PROOF.md` and the
 source/ours labels below and in `rust/src/lib.rs`.
 
-Not the `cose-parse-nopanic` product tree — this crate follows its layout
-and pins as a template only. Work and name: Dmitrii Zatona.
+Work and name: Dmitrii Zatona.
 License: Apache-2.0.
 
 **Proved (`reports/PROOF.md` has the exact statements):**
@@ -60,7 +59,7 @@ implementation (theirs was hardware plus assembly PPN, this is a
 from-scratch Rust model of the open-source *description*); trust in the
 Lean kernel, Charon, and Aeneas as tools (none is DO-178C TQL-qualified).
 
-**T3a boundary (required statement):** T3a proves a correct channel is
+**T3a boundary:** T3a proves a correct channel is
 never disabled; it does **not** prove a command is issued when two
 channels disagree simultaneously by value (a 2–2 split at four active
 channels gives `OutsideHypothesis`, no command). "Survives two failures"
@@ -102,8 +101,7 @@ marked below and in `rust/src/lib.rs`'s doc comments.
 ## Reproduce
 
 Pin Charon `909ff09a` / Aeneas `c2015b86` / Lean 4.31.0 — install notes in
-[`reports/TOOLCHAIN.md`](reports/TOOLCHAIN.md) (same pins and machine as
-`cose-parse-nopanic`). `lean/lakefile.lean` loads Aeneas from
+[`reports/TOOLCHAIN.md`](reports/TOOLCHAIN.md). `lean/lakefile.lean` loads Aeneas from
 `$HOME/aeneas/backends/lean` (`AENEAS_LEAN` overrides). Then:
 
 ```sh
@@ -150,10 +148,9 @@ own `--self-test` (run first) proves that against eleven fixture cases.
 Lean.** Installing and running Charon in a few CI minutes is not
 practical (see `reports/TOOLCHAIN.md`); freshness of the committed
 `llbc/quad_voter_proof.llbc` and `lean/QuadVoterProof.lean` against the
-Rust source is checked locally, by a human or an agent running
+Rust source is checked locally by running
 [`scripts/check-extraction.sh`](scripts/check-extraction.sh) before every
-commit that touches `rust/src/lib.rs` — exactly the same honest gap
-`cose-parse-nopanic` states in its own README.
+commit that touches `rust/src/lib.rs`; CI does not cover this check.
 
 ## Layout
 
@@ -179,8 +176,3 @@ commit that touches `rust/src/lib.rs` — exactly the same honest gap
   eleven fixture cases before checking the real files.
 - `reports/PROOF.md`, `reports/TOOLCHAIN.md`, `reports/EXTRACT.md`,
   `reports/PROOF.sha256` — the proof artifacts.
-
-[`cose-parse-nopanic`](https://github.com/dzatona/cose-parse-nopanic) is
-the same Charon/Aeneas/Lean pipeline, on a different piece of code (a
-no-panic proof of a CBOR/COSE envelope parse); this repository follows its
-layout and reporting conventions.

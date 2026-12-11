@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks Lean files for `sorry`, `admit`, and `axiom` declarations.
 
-A plain `grep -v ':.*--'` (the earlier version of this gate) is bypassable:
+A plain `grep -v ':.*--'` is bypassable:
 it hides any real hit that merely has a trailing line comment on the same
 line (`sorry -- TODO`, `axiom x : True -- note`), and a `^axiom ` anchor
 misses an `axiom` declaration with leading whitespace, a modifier

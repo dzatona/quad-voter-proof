@@ -223,14 +223,14 @@ Out of scope for this artifact:
   all; `step` is a pure function of one cycle's inputs.
 - **The comparison-scheme hardware and the compiler**: no qualified
   DO-178C Rust toolchain exists (Ferrocene is ISO 26262 / IEC 61508 / IEC
-  62304, not DO-178C — RS). This crate's proof says nothing about the
+  62304, not DO-178C). This crate's proof says nothing about the
   compiled artifact, only the extracted MIR/LLBC Aeneas translated.
 - **A common flight-software bug**: if all four channels agree on a wrong
   command, the proved voter outputs it — T2/T3b's own conclusion, not a
   gap in the proof.
 - **Upsets with recovery**: the "Biser" family had inter-channel RAM
-  copying after a transient upset (NB); this model's `disable`d channels
-  never return (`OURS`, `rust/src/lib.rs`), so recovery is outside every
+  copying after a transient upset; this model's `disable`d channels
+  never return (marked as ours in `rust/src/lib.rs`), so recovery is outside every
   theorem here.
 - **Survival past the third failure**: Parondzhanov's PPN reportedly kept
   Buran flying through a third BCVM failure; this model stops resolving
@@ -247,7 +247,7 @@ Out of scope for this artifact:
   Rust model of the open-source *description*, not a port of any Buran
   source.
 - **Trust in the Lean kernel, Charon, and Aeneas**: none of the three is a
-  DO-178C TQL-qualified tool (RS §3); this proof is only as trustworthy as
+  DO-178C TQL-qualified tool; this proof is only as trustworthy as
   they are.
 
 ## Live run
@@ -280,8 +280,7 @@ fresh (matches committed)
 Full project (`QuadVoterProof`, `VoterProof`, `VoterStatements`) builds
 with exit 0. The only warnings are three pre-existing `sorry`s inside
 Aeneas's own stdlib (`Aeneas/Std/Slice.lean`, `Aeneas/Std/StringIter.lean`,
-in unused `get_unchecked` / `StringIter` models — same situation as
-`cose-parse-nopanic`), plus harmless local style warnings (one unused
+in unused `get_unchecked` / `StringIter` models), plus harmless local style warnings (one unused
 hypothesis name, three `<;>`-vs-`;` linter suggestions) — none in a
 theorem statement or proof step that matters to the result.
 
@@ -353,7 +352,7 @@ open VoterStatements
 EOF
 ```
 
-`reports/PROOF.sha256` hashes the files the spec requires (Rust source,
+`reports/PROOF.sha256` hashes the files that define the result (Rust source,
 `Cargo.toml`, `Cargo.lock`, `lakefile.lean`, LLBC, generated Lean, the
 handwritten proof and statements files) plus the four verification
 scripts (`scripts/check-extraction.sh`, `scripts/normalize-llbc-diff.py`,

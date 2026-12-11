@@ -15,8 +15,7 @@
 //! allocation, and no `unsafe`: every branch is a fixed comparison among the
 //! four fixed-size input slots, so Charon/Aeneas see a finite decision tree.
 //! A multi-step trace is not a Rust loop in this crate — `reports/PROOF.md`
-//! builds it in Lean as a fold over the extracted [`step`], which the
-//! specification explicitly allows.
+//! builds it in Lean as a fold over the extracted [`step`].
 
 #![no_std]
 #![forbid(unsafe_code)]
@@ -58,14 +57,10 @@ pub type ActiveSet = [bool; 4];
 /// [`step`] threading this field through.
 // `Debug` is `#[cfg_attr(test, derive(Debug))]`, not unconditional: an
 // unconditional derive pulls in `core::fmt` array-formatting machinery
-// during Charon extraction for no reason this crate's proof needs. Not the
-// cause of this crate's hundred-megabyte-scale LLBC bloat (that was an
-// `&&`-chained `if`/`else if` ladder — see the note on `triple_step` and
-// `reports/EXTRACT.md`): isolated by comparing two `&&`-chain runs, an
-// unconditional `Debug` derive changed the LLBC by only 120,158 bytes
-// (≈0.018% of a ≈662 MB file) — real, but not why that file was ≈662 MB.
-// Gated anyway, for the same reason `cose-parse-nopanic` avoids `Debug` on
-// types with slices: no unused `core::fmt` axiom surface.
+// during Charon extraction for no reason this crate's proof needs. It is
+// unrelated to the LLBC size blow-up of `&&`-chained `if`/`else if` ladders
+// (see the note on `triple_step` and `reports/EXTRACT.md`). Gated: no unused
+// `core::fmt` axiom surface in the extracted code.
 #[derive(Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(test, derive(Debug))]
 pub enum StepResult {

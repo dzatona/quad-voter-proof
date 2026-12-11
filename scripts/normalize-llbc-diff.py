@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Compares two Charon LLBC JSON files for semantic equality.
 
-Ignores exactly two things, both confirmed (by running Charon twice on an
-unmodified crate) to vary between runs without changing the extracted
-program: the `translated.options.dest_file` field (records the output path
+Ignores exactly two things, both of which vary between Charon runs on an
+unmodified crate without changing the extracted program: the `translated.options.dest_file` field (records the output path
 the caller chose) and the list order of the `short_names` / `item_names` /
 `assoc_item_names` debug-naming tables (association lists Charon does not
 emit in a stable order). Every other field — `fun_decls`, `type_decls`,

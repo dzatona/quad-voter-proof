@@ -25,7 +25,7 @@ def Array.Insts.CoreCmpPartialEqArray {T : Type} {U : Type} (N : Std.Usize)
 }
 
 /-- [quad_voter_proof::StepResult]
-    Source: 'src/lib.rs', lines 71:0-142:1
+    Source: 'src/lib.rs', lines 66:0-137:1
     Visibility: public -/
 @[discriminant isize]
 inductive StepResult where
@@ -36,35 +36,35 @@ inductive StepResult where
 | NoActiveChannels : Array Bool 4#usize → StepResult
 
 /-- [quad_voter_proof::{impl core::clone::Clone for quad_voter_proof::StepResult}::clone]:
-    Source: 'src/lib.rs', lines 69:9-69:14
+    Source: 'src/lib.rs', lines 64:9-64:14
     Visibility: public -/
 def StepResult.Insts.CoreCloneClone.clone
   (self : StepResult) : Result StepResult := do
   ok self
 
 /-- Trait implementation: [quad_voter_proof::{impl core::clone::Clone for quad_voter_proof::StepResult}]
-    Source: 'src/lib.rs', lines 69:9-69:14 -/
+    Source: 'src/lib.rs', lines 64:9-64:14 -/
 @[reducible]
 def StepResult.Insts.CoreCloneClone : core.clone.Clone StepResult := {
   clone := StepResult.Insts.CoreCloneClone.clone
 }
 
 /-- Trait implementation: [quad_voter_proof::{impl core::marker::Copy for quad_voter_proof::StepResult}]
-    Source: 'src/lib.rs', lines 69:16-69:20 -/
+    Source: 'src/lib.rs', lines 64:16-64:20 -/
 @[reducible]
 def StepResult.Insts.CoreMarkerCopy : core.marker.Copy StepResult := {
   cloneInst := StepResult.Insts.CoreCloneClone
 }
 
 /-- Trait implementation: [quad_voter_proof::{impl core::marker::StructuralPartialEq for quad_voter_proof::StepResult}]
-    Source: 'src/lib.rs', lines 69:22-69:31 -/
+    Source: 'src/lib.rs', lines 64:22-64:31 -/
 @[reducible]
 def StepResult.Insts.CoreMarkerStructuralPartialEq :
   core.marker.StructuralPartialEq StepResult := {
 }
 
 /-- [quad_voter_proof::{impl core::cmp::PartialEq<quad_voter_proof::StepResult> for quad_voter_proof::StepResult}::eq]:
-    Source: 'src/lib.rs', lines 69:22-69:31
+    Source: 'src/lib.rs', lines 64:22-64:31
     Visibility: public -/
 def StepResult.Insts.CoreCmpPartialEqStepResult.eq
   (self : StepResult) (other : StepResult) : Result Bool := do
@@ -133,7 +133,7 @@ def StepResult.Insts.CoreCmpPartialEqStepResult.eq
   else ok false
 
 /-- Trait implementation: [quad_voter_proof::{impl core::cmp::PartialEq<quad_voter_proof::StepResult> for quad_voter_proof::StepResult}]
-    Source: 'src/lib.rs', lines 69:22-69:31 -/
+    Source: 'src/lib.rs', lines 64:22-64:31 -/
 @[reducible]
 def StepResult.Insts.CoreCmpPartialEqStepResult : core.cmp.PartialEq StepResult
   StepResult := {
@@ -141,14 +141,14 @@ def StepResult.Insts.CoreCmpPartialEqStepResult : core.cmp.PartialEq StepResult
 }
 
 /-- [quad_voter_proof::{impl core::cmp::Eq for quad_voter_proof::StepResult}::assert_fields_are_eq]:
-    Source: 'src/lib.rs', lines 69:33-69:35
+    Source: 'src/lib.rs', lines 64:33-64:35
     Visibility: public -/
 def StepResult.Insts.CoreCmpEq.assert_fields_are_eq
   (self : StepResult) : Result Unit := do
   ok ()
 
 /-- Trait implementation: [quad_voter_proof::{impl core::cmp::Eq for quad_voter_proof::StepResult}]
-    Source: 'src/lib.rs', lines 69:33-69:35 -/
+    Source: 'src/lib.rs', lines 64:33-64:35 -/
 @[reducible]
 def StepResult.Insts.CoreCmpEq : core.cmp.Eq StepResult := {
   partialEqInst := StepResult.Insts.CoreCmpPartialEqStepResult
@@ -156,7 +156,7 @@ def StepResult.Insts.CoreCmpEq : core.cmp.Eq StepResult := {
 }
 
 /-- [quad_voter_proof::disable]:
-    Source: 'src/lib.rs', lines 149:0-160:1 -/
+    Source: 'src/lib.rs', lines 144:0-155:1 -/
 def disable
   (active : Array Bool 4#usize) (index : Std.U8) :
   Result (Array Bool 4#usize)
@@ -172,7 +172,7 @@ def disable
       else Array.update active 3#usize false
 
 /-- [quad_voter_proof::pair_step]:
-    Source: 'src/lib.rs', lines 163:0-172:1 -/
+    Source: 'src/lib.rs', lines 158:0-167:1 -/
 def pair_step
   (wa : Std.U64) (wb : Std.U64) (active : Array Bool 4#usize) :
   Result StepResult
@@ -182,7 +182,7 @@ def pair_step
   else ok (StepResult.Undetermined active)
 
 /-- [quad_voter_proof::triple_step]:
-    Source: 'src/lib.rs', lines 184:0-226:1 -/
+    Source: 'src/lib.rs', lines 179:0-221:1 -/
 def triple_step
   (ia : Std.U8) (wa : Std.U64) (ib : Std.U8) (wb : Std.U64) (ic : Std.U8)
   (wc : Std.U64) (active : Array Bool 4#usize) :
@@ -214,7 +214,7 @@ def triple_step
       else ok (StepResult.OutsideHypothesis active)
 
 /-- [quad_voter_proof::quad_step]:
-    Source: 'src/lib.rs', lines 233:0-281:1 -/
+    Source: 'src/lib.rs', lines 228:0-276:1 -/
 def quad_step
   (words : Array Std.U64 4#usize) (active : Array Bool 4#usize) :
   Result StepResult
@@ -260,7 +260,7 @@ def quad_step
         else ok (StepResult.OutsideHypothesis active)
 
 /-- [quad_voter_proof::step]:
-    Source: 'src/lib.rs', lines 336:0-371:1
+    Source: 'src/lib.rs', lines 331:0-366:1
     Visibility: public -/
 def step
   (active : Array Bool 4#usize) (words : Array Std.U64 4#usize) :

@@ -2,12 +2,11 @@
 # Re-runs Charon and Aeneas at the pins recorded in reports/TOOLCHAIN.md and
 # fails if the freshly generated LLBC / Lean differ from what is committed.
 #
-# This is the freshness gate described in reports/TOOLCHAIN.md's
-# "scripts/check-extraction.sh requirements" section: CI does not run
-# Charon/Aeneas (they are not installable in a few CI minutes; see
-# reports/TOOLCHAIN.md), so this script is how a human (or an agent, before
-# every commit that touches rust/src/lib.rs) checks that
-# llbc/quad_voter_proof.llbc and lean/QuadVoterProof.lean are not stale.
+# This is the freshness gate for the committed extraction output. CI does not
+# run Charon/Aeneas (installing them takes far longer than a CI job should),
+# so run this script locally before every commit that touches
+# rust/src/lib.rs to check that llbc/quad_voter_proof.llbc and
+# lean/QuadVoterProof.lean are not stale. Setup is in reports/TOOLCHAIN.md.
 #
 # Usage: scripts/check-extraction.sh
 # Requires: charon (909ff09a) on PATH or at $HOME/charon/bin/charon,
