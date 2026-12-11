@@ -20,23 +20,16 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      # This job needs more disk than `cose-parse-nopanic`'s equivalent job
-      # (same pins, same lakefile.lean shape): that crate's proof never
-      # references a Mathlib symbol Aeneas's own compiled library doesn't
-      # already re-export, so its `lean/` build never needs to fetch a
-      # separate Mathlib olean cache at all — `lean/.lake/packages/mathlib`
-      # stays source-only, 0 bytes built. This project's T3a/T3b proofs use
-      # real `Finset`/`Fintype` cardinality lemmas
+      # This job needs a lot of disk. The T3a/T3b proofs use real
+      # `Finset`/`Fintype` cardinality lemmas
       # (`Finset.card_sdiff_add_card_eq_card`, `Fintype.card_fin`,
       # `Finset.eq_of_subset_of_card_le`, ...), so `lean/`'s own build
       # fetches and decompresses a full separate ≈6 GB Mathlib olean cache
       # on top of the ≈7.5 GB the "Build Aeneas Lean lib" step below already
-      # uses for *its* copy — measured locally via `du -sh lean/.lake` on
-      # this machine. Combined, that is enough to exhaust a standard
-      # `ubuntu-latest` runner's default free disk, which is what actually
-      # failed run 35954821481 ("No space left on device", mid `lake
-      # build`) — reclaim space the runner doesn't need for this job before
-      # touching either Lean build.
+      # uses for its own copy. Combined, that is enough to exhaust a standard
+      # `ubuntu-latest` runner's default free disk ("No space left on
+      # device" mid `lake build`), so reclaim space the runner doesn't need
+      # before touching either Lean build.
       - name: Free disk space (unused runner preinstalls)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache

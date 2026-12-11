@@ -15,8 +15,7 @@
 //! allocation, and no `unsafe`: every branch is a fixed comparison among the
 //! four fixed-size input slots, so Charon/Aeneas see a finite decision tree.
 //! A multi-step trace is not a Rust loop in this crate — `reports/PROOF.md`
-//! builds it in Lean as a fold over the extracted [`step`], which the
-//! specification explicitly allows.
+//! builds it in Lean as a fold over the extracted [`step`].
 
 #![no_std]
 #![forbid(unsafe_code)]
@@ -58,14 +57,8 @@ pub type ActiveSet = [bool; 4];
 /// [`step`] threading this field through.
 // `Debug` is `#[cfg_attr(test, derive(Debug))]`, not unconditional: an
 // unconditional derive pulls in `core::fmt` array-formatting machinery
-// during Charon extraction for no reason this crate's proof needs. Not the
-// cause of this crate's hundred-megabyte-scale LLBC bloat (that was an
-// `&&`-chained `if`/`else if` ladder — see the note on `triple_step` and
-// `reports/EXTRACT.md`): isolated by comparing two `&&`-chain runs, an
-// unconditional `Debug` derive changed the LLBC by only 120,158 bytes
-// (≈0.018% of a ≈662 MB file) — real, but not why that file was ≈662 MB.
-// Gated anyway, for the same reason `cose-parse-nopanic` avoids `Debug` on
-// types with slices: no unused `core::fmt` axiom surface.
+// during Charon extraction for no reason this crate's proof needs. Gated so
+// the extracted code has no unused `core::fmt` axiom surface.
 #[derive(Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(test, derive(Debug))]
 pub enum StepResult {
@@ -177,9 +170,7 @@ fn pair_step(wa: Word, wb: Word, active: ActiveSet) -> StepResult {
 /// Implementation note: the three pairwise comparisons are computed once
 /// into named booleans and then dispatched with a `match` on the `(bool,
 /// bool, bool)` tuple, rather than a chain of `if wa == wb && wb == wc`
-/// conditions. An `&&`-chained `if`/`else if` ladder of this shape made
-/// Charon's extracted control-flow graph for [`step`] hundreds of megabytes
-/// (see `reports/EXTRACT.md`); the `match` form does not.
+/// conditions. The `match` form keeps the extracted control-flow graph small.
 #[allow(clippy::too_many_arguments)]
 fn triple_step(
     ia: u8,
@@ -228,8 +219,7 @@ fn triple_step(
 /// Resolves a step in which all four channels are active.
 ///
 /// Implementation note: same reasoning as [`triple_step`] — the six
-/// pairwise comparisons are named booleans, dispatched with a `match`
-/// instead of an `&&`-chained `if`/`else if` ladder.
+/// pairwise comparisons are named booleans, dispatched with a `match`.
 fn quad_step(words: [Word; 4], active: ActiveSet) -> StepResult {
     let w0 = words[0];
     let w1 = words[1];
@@ -330,8 +320,7 @@ fn quad_step(words: [Word; 4], active: ActiveSet) -> StepResult {
 /// ```
 ///
 /// Implementation note: dispatch on the active pattern is a `match` on the
-/// `(bool, bool, bool, bool)` tuple of `active`, not an `&&`-chained
-/// `if`/`else if` ladder — see the note on [`triple_step`].
+/// `(bool, bool, bool, bool)` tuple of `active`.
 #[must_use]
 pub fn step(active: ActiveSet, words: [Word; 4]) -> StepResult {
     let a0 = active[0];

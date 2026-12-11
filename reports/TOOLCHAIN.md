@@ -1,25 +1,18 @@
 # Toolchain
 
-Recorded 2026-09-23 on aarch64-apple-darwin. Pins match
-`cose-parse-nopanic/reports/TOOLCHAIN.md` (this crate's own layout template)
-exactly, since both repositories share the one Charon/Aeneas/Lean checkout on
-this machine.
+Recorded 2026-09-23 on aarch64-apple-darwin.
 
 | Component | Pin | What ran here |
 |---|---|---|
-| Charon | commit `909ff09a`, v0.1.220 (`--preset=aeneas`) | `/Users/dzatona/charon` @ `909ff09ad0f144f83d354f2c3d26f631fb9f8e9a`, crate version `0.1.220` |
+| Charon | commit `909ff09a`, v0.1.220 (`--preset=aeneas`) | `~/charon` @ `909ff09ad0f144f83d354f2c3d26f631fb9f8e9a`, crate version `0.1.220` |
 | Charon rustc | nightly-2026-06-01 (Charon's `rust-toolchain`) | same |
-| Aeneas | commit `c2015b86` | `/Users/dzatona/aeneas` @ `c2015b86` (`Add bitwise operators on booleans. (#967)`); `charon-pin` matches `909ff09a` |
+| Aeneas | commit `c2015b86` | `~/aeneas` @ `c2015b86` (`Add bitwise operators on booleans. (#967)`); `charon-pin` matches `909ff09a` |
 | Lean / mathlib | v4.31.0 | `leanprover/lean4:v4.31.0` (elan); mathlib4 `v4.31.0` via Aeneas `lakefile.lean` |
 | rustc (crate tests) | stable, local `1.95.0` (`59807616e 2026-04-14`) | crate `rust-version = "1.92"` |
 
-No deviation from the `cose-parse-nopanic` pins was needed or recorded.
+## Install
 
-## Install (this machine)
-
-Identical to `cose-parse-nopanic/reports/TOOLCHAIN.md`; both repositories
-use the one `~/charon` and `~/aeneas` checkout, so this is not reinstalled
-per repository.
+Charon and Aeneas are checked out under `~/charon` and `~/aeneas`.
 
 ```sh
 # Charon
@@ -62,8 +55,8 @@ fields are and why ignoring them does not weaken the check).
 oversight. `lean/lakefile.lean` depends on Aeneas as a `path`-type
 dependency (`require aeneas from aeneasLean`, resolved from `$AENEAS_LEAN`
 or `$HOME/aeneas/backends/lean`), and Lake's manifest records that
-dependency's resolved location as a literal absolute path — on this
-machine, `"dir": "/Users/dzatona/aeneas/backends/lean"`. Committing that
+dependency's resolved location as a literal absolute path (for example
+`"dir": "/home/user/aeneas/backends/lean"`). Committing that
 file would either be wrong on every other machine (a stale absolute path
 that doesn't exist there) or, on CI, wrong in the opposite way (CI's own
 `lake build` regenerates the manifest pointing at `$GITHUB_WORKSPACE`,

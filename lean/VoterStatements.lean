@@ -58,7 +58,7 @@ def resultCommand (r : StepResult) : Option U64 :=
     Compares `.val : Nat`, never constructs a `U8` from `d`, so this is
     never a claim about `disable`'s `else`-branch fallback for a `U8`
     outside `0..=3` (that fallback is not reachable from `step`, and no
-    theorem here quantifies over it — see `reports/PROOF.md`). -/
+    theorem here quantifies over it). -/
 def resultDisabledIs (r : StepResult) (d : Fin 4) : Prop :=
   match r with
   | .Majority _ dis _ => dis.val = d.val
@@ -954,8 +954,7 @@ def activeSeq (wordsSeq : Nat → Array U64 4#usize) : Nat → Array Bool 4#usiz
     arbitrary starting state it is false (counterexample: `A` = one
     correct channel plus two faulty channels, all three active; the two
     faulty channels coincidentally agree on a value `w`, the correct
-    channel is the lone dissenter, and `step` disables it; see
-    `reports/PROOF.md`). -/
+    channel is the lone dissenter, and `step` disables it). -/
 theorem T3a (wordsSeq : Nat → Array U64 4#usize) (F : Finset (Fin 4)) (hF : F.card ≤ 2)
     (hAgree : ∀ n : Nat, ∃ h : U64,
       ∀ i : Fin 4, i ∈ A (activeSeq wordsSeq n) → i ∉ F → out (wordsSeq n) i = h) :
